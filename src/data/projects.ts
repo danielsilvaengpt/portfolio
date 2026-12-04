@@ -17,8 +17,8 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'mise-recipe-agents',
-    titlePt: 'Mise — Receitas com IA & Brigada Agêntica',
-    titleEn: 'Mise — AI Recipes & Agent Brigade',
+    titlePt: 'Mise — Receitas com IA & Equipa de Agentes',
+    titleEn: 'Mise — AI Recipes & Agent Team',
     descriptionPt: 'Sistema multiagente que gera receitas a partir da despensa real do utilizador, calculando com rigor os ingredientes em falta. Desenvolvido com metodologia CDD (Context-Driven Development).',
     descriptionEn: 'Multi-agent system generating tailored recipes from actual pantry inventory with honest missing-item audit. Built via Context-Driven Development (CDD).',
     tech: 'CrewAI, React 19, TypeScript, Python',
