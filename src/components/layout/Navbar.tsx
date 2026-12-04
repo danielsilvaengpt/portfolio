@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useI18n } from '../../hooks/useI18n'
 
 export const Navbar: React.FC = () => {
@@ -6,12 +7,15 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const navLinks = [
+    { href: '#sobre', labelPt: 'Sobre', labelEn: 'About' },
     { href: '#projetos', labelPt: 'Projetos', labelEn: 'Projects' },
     { href: '#experiencia', labelPt: 'Experiência', labelEn: 'Experience' },
     { href: '#competencias', labelPt: 'Competências', labelEn: 'Skills' },
-    { href: '#aprender', labelPt: 'Aprender', labelEn: 'Learning' },
+    { href: '#aprender', labelPt: 'Rumo', labelEn: 'Direction' },
     { href: '#contacto', labelPt: 'Contacto', labelEn: 'Contact' },
   ]
+
+  const { active, barRef } = useScrollSpy(navLinks.map((link) => link.href.slice(1)))
 
   return (
     <header className="sticky top-0 z-50 bg-dark-base/75 backdrop-blur-xl border-b border-border-subtle">
@@ -22,9 +26,6 @@ export const Navbar: React.FC = () => {
           <span className="font-semibold text-base tracking-tight text-text-primary group-hover:text-brand-accent transition-colors">
             Daniel Silva
           </span>
-          <span className="hidden sm:inline-block font-mono text-[11px] px-2 py-0.5 rounded border border-border-subtle bg-dark-surface text-text-tertiary">
-            v2.6
-          </span>
         </a>
 
         {/* Desktop Navigation */}
@@ -33,7 +34,8 @@ export const Navbar: React.FC = () => {
             <a
               key={link.href}
               href={link.href}
-              className="text-text-secondary hover:text-text-primary transition-colors font-medium text-[13px]"
+              aria-current={active === link.href.slice(1) ? 'true' : undefined}
+              className="nav-link text-text-secondary hover:text-text-primary transition-colors font-medium text-[13px]"
             >
               {lang === 'pt' ? link.labelPt : link.labelEn}
             </a>
@@ -86,6 +88,8 @@ export const Navbar: React.FC = () => {
           </button>
         </div>
       </div>
+
+      <div ref={barRef} className="absolute left-0 bottom-[-1px] h-px w-full origin-left bg-gradient-to-r from-brand-primary to-brand-accent" aria-hidden="true" />
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (

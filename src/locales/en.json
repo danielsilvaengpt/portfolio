@@ -10,28 +10,28 @@
   "hero": {
     "badge": "DANIEL SILVA — PORTFOLIO 2026",
     "name": "Daniel Silva",
-    "role": "Junior Computer Engineer — AI, Information Systems & SAP",
-    "tagline": "“From analysis to impact.”",
+    "role": "Junior Computer Engineer — AI, RAG & Agents",
+    "tagline": "“From programming to agents.”",
     "downloadCv": "Download CV",
     "exploreWork": "Explore Work",
     "scrollDown": "Scroll down"
   },
   "about": {
-    "title": "About",
-    "pullQuote": "From mechanical precision work with CNC machines to the universe of Artificial Intelligence and Data Engineering.",
-    "p1": "I completed my Degree in Computer Engineering at ISEC (Information Systems branch). Throughout my journey, I completed 4 professional internships — including an international Erasmus+ experience in Spain — and was awarded the Medal of Excellence in Mobile Application Development at WorldSkills Portugal 2023.",
-    "p2": "My background in industrial environments taught me the value of rigor and systematic thinking. Today, I channel that discipline into RAG architectures, data pipelines, analytical modeling, and robust backend development in Python.",
+    "title": "About me",
+    "pullQuote": "I have stuck with programming all along. Now I want to work in Artificial Intelligence.",
+    "p1": "I hold a BSc in Computer Engineering from ISEC and I am at the start of my career. During my internship at Meight I worked with hybrid search and embeddings, and I keep learning about RAG and AI agents. I also have ERP and process modeling fundamentals.",
+    "p2": "In 2027 I want to start a master’s focused on AI, embedded systems and Edge AI. The last two are new to me and I want to learn them from the ground up.",
     "factoids": {
       "location": "Aveiro, Portugal",
-      "status": "Open to work / Available",
-      "degree": "BSc Computer Engineering · ISEC",
-      "honor": "Medal of Excellence · WorldSkills 2023",
-      "languages": "Portuguese (Native) · English"
+      "status": "Available for work",
+      "degree": "BSc in Computer Engineering from ISEC",
+      "honor": "Medal of Excellence at WorldSkills 2023",
+      "languages": "Portuguese (native) and English"
     }
   },
   "contact": {
     "title": "Contact",
-    "status": "Available for immediate hire / new challenges",
+    "status": "Available for work",
     "directLine": "DIRECT LINE // EMAIL",
     "copy": "Copy",
     "copied": "Copied",

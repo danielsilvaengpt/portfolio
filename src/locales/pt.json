@@ -10,28 +10,28 @@
   "hero": {
     "badge": "DANIEL SILVA — PORTFOLIO 2026",
     "name": "Daniel Silva",
-    "role": "Engenheiro Informático Júnior — IA, Sistemas de Informação & SAP",
-    "tagline": "“Da análise ao impacto.”",
+    "role": "Engenheiro Informático Júnior — IA, RAG & Agentes",
+    "tagline": "“Da programação aos agentes.”",
     "downloadCv": "Descarregar CV",
     "exploreWork": "Ver Percurso",
     "scrollDown": "Rolar para baixo"
   },
   "about": {
     "title": "Sobre mim",
-    "pullQuote": "Do trabalho de precisão mecânica com máquinas CNC ao universo da Inteligência Artificial e Engenharia de Dados.",
-    "p1": "Concluí a Licenciatura em Engenharia Informática no ISEC (ramo de Sistemas de Informação). Ao longo do meu percurso, passei por 4 estágios profissionais — incluindo uma experiência internacional Erasmus+ em Espanha — e conquistei a Medalha de Excelência em Desenvolvimento de Aplicações Móveis no WorldSkills Portugal 2023.",
-    "p2": "A minha experiência inicial em ambientes industriais ensinou-me o valor do rigor e do pensamento sistemático. Hoje foco essa capacidade em arquiteturas RAG, pipelines de dados, modelação analítica e desenvolvimento backend robusto em Python.",
+    "pullQuote": "Segui sempre a programação. Agora quero trabalhar com Inteligência Artificial.",
+    "p1": "Sou licenciado em Engenharia Informática pelo ISEC e estou a começar a carreira. No estágio na Meight trabalhei com pesquisa híbrida e embeddings, e continuo a aprender sobre RAG e agentes de IA. Tenho também fundamentos de ERP e modelação de processos.",
+    "p2": "Em 2027 quero iniciar um mestrado focado em IA, sistemas embebidos e Edge AI. As duas últimas são áreas novas para mim, que quero aprender de raiz.",
     "factoids": {
       "location": "Aveiro, Portugal",
-      "status": "Disponível para novos desafios",
-      "degree": "Licenciatura Engenharia Informática · ISEC",
-      "honor": "Medalha de Excelência · WorldSkills 2023",
-      "languages": "Português (Nativo) · Inglês"
+      "status": "Disponível para trabalhar",
+      "degree": "Licenciatura em Engenharia Informática no ISEC",
+      "honor": "Medalha de Excelência no WorldSkills 2023",
+      "languages": "Português (nativo) e inglês"
     }
   },
   "contact": {
     "title": "Contacto",
-    "status": "Disponível para novos desafios profissionais",
+    "status": "Disponível para trabalhar",
     "directLine": "CANAL DIRETO // EMAIL",
     "copy": "Copiar",
     "copied": "Copiado",

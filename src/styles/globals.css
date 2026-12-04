@@ -1,9 +1,9 @@
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/inter/700.css';
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/ibm-plex-sans/300.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 
 @tailwind base;
 @tailwind components;
@@ -11,68 +11,234 @@
 
 @layer base {
   :root {
-    /* Dark Enterprise / Linear Studio Palette */
-    --bg-base: #0B0F17;
-    --bg-surface: #111827;
-    --bg-elevated: #1F2937;
-    --bg-wash: rgba(31, 41, 55, 0.4);
+    /* Machine shop: graphite, aluminium, signal yellow */
+    --bg-base: #1b1e21;
+    --bg-surface: #23272b;
+    --bg-elevated: #2c3136;
+    --bg-wash: rgba(44, 49, 54, 0.4);
 
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(255, 255, 255, 0.2);
-    --border-accent: rgba(59, 130, 246, 0.4);
+    --border-subtle: rgba(232, 230, 225, 0.1);
+    --border-hover: rgba(232, 230, 225, 0.24);
+    --border-accent: rgba(242, 183, 5, 0.45);
 
-    --text-primary: #F9FAFB;
-    --text-secondary: #9CA3AF;
-    --text-tertiary: #6B7280;
+    --text-primary: #e8e6e1;
+    --text-secondary: #b4b8bb;
+    --text-tertiary: #90969a;
 
-    --brand-primary: #3B82F6;
-    --brand-glow: rgba(59, 130, 246, 0.25);
-    --brand-accent: #60A5FA;
-    --emerald-pulse: #10B981;
-    --amber-pulse: #F59E0B;
+    --brand-primary: #f2b705;
+    --brand-glow: rgba(242, 183, 5, 0.14);
+    --brand-accent: #f2b705;
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-base);
     color: var(--text-primary);
+    color-scheme: dark;
+  }
+
+  /* Keeps anchored sections clear of the sticky navbar */
+  section[id] {
+    scroll-margin-top: 4rem;
   }
 
   body {
     margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
     background-color: var(--bg-base);
-    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-  }
-
-  /* Subtle noise/grid texture overlay */
-  .bg-grid-pattern {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  }
-
-  /* Smooth custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #0B0F17;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #1F2937;
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #374151;
   }
 
   :focus-visible {
     outline: 2px solid var(--brand-primary);
     outline-offset: 3px;
   }
+}
+
+@layer components {
+  /* List rows: a hairline that fills with colour under the pointer or focus */
+  .row {
+    position: relative;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .row::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(to right, var(--brand-primary), var(--brand-accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .row:hover::after,
+  .row:focus-within::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link[aria-current='true'] {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-primary);
+    text-underline-offset: 8px;
+  }
+
+  .email-link {
+    background: linear-gradient(to right, var(--brand-primary), var(--brand-accent)) left bottom / 0 2px no-repeat;
+    transition: background-size 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .email-link:hover,
+  .email-link:focus-visible {
+    background-size: 100% 2px;
+  }
+
+  .hero-title > span {
+    animation: title-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-title > span + span {
+    animation-delay: 0.15s;
+  }
+
+  .rise {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+  }
+  .rise > span {
+    display: inline-block;
+    transform: translateY(110%);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-in] .rise > span {
+    transform: none;
+  }
+
+  /* Project schematics */
+  .flow-node {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    text-align: center;
+    transition: color 0.5s, border-color 0.5s, background-color 0.5s;
+    transition-delay: calc(var(--i) * 280ms);
+  }
+  [data-in] .flow-node {
+    color: var(--text-primary);
+    border-color: var(--border-accent);
+    background: var(--bg-surface);
+  }
+  .flow-link {
+    position: relative;
+    overflow: hidden;
+    align-self: center;
+    width: 1px;
+    height: 18px;
+    background: var(--border-subtle);
+  }
+  /* The signal: a bright segment travelling along the link */
+  .flow-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, var(--brand-accent), transparent);
+    transform: translateY(-100%);
+  }
+  [data-in] .flow-link::after {
+    animation: signal-y 1.8s linear infinite;
+    animation-delay: calc(var(--i) * 300ms);
+  }
+  @media (min-width: 640px) {
+    .flow-link {
+      flex: 1;
+      width: auto;
+      min-width: 16px;
+      height: 1px;
+    }
+    .flow-link::after {
+      background: linear-gradient(to right, transparent, var(--brand-accent), transparent);
+      transform: translateX(-100%);
+    }
+    [data-in] .flow-link::after {
+      animation-name: signal-x;
+    }
+  }
+
+  .pop {
+    opacity: 0;
+  }
+  [data-in] .pop {
+    animation: pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Solid rule for what is under way, dashed for what has not started */
+  .step {
+    position: relative;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    border-top: 2px dashed var(--border-hover);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(var(--i) * 450ms);
+  }
+  .step-now::before {
+    border-top: 2px solid var(--brand-primary);
+  }
+  [data-in] .step::before {
+    clip-path: inset(0);
+  }
+
+  .pin {
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--brand-accent), transparent);
+  }
+  [data-in] .pin {
+    animation: pin 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes title-in {
+  from { opacity: 0; transform: translateY(0.35em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes signal-x {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes signal-y {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pin {
+  0%, 100% { height: 12px; }
+  50% { height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-title > span,
+  [data-in] .flow-link::after,
+  [data-in] .pin { animation: none; }
+  .rise > span { transform: none; transition: none; }
+  .pop { opacity: 1; }
+  [data-in] .pop { animation: none; }
+  .flow-node,
+  .step::before,
+  .row::after,
+  .email-link { transition: none; }
 }

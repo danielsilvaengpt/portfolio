@@ -1,87 +1,52 @@
 import React from 'react'
+import { ProjectFlow } from '../ui/ProjectFlow'
+import { Section } from '../ui/Section'
 import { useI18n } from '../../hooks/useI18n'
 import { PROJECTS } from '../../data/projects'
-import { SpotlightCard } from '../ui/SpotlightCard'
 
 export const Projects: React.FC = () => {
   const { lang } = useI18n()
 
   return (
-    <section id="projetos" className="py-20 sm:py-28 border-b border-border-subtle relative">
-      <div className="max-w-content mx-auto px-6 lg:px-12">
-        <div className="max-w-prose mb-12">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brand-accent mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
-            <span>01 // PORTFOLIO</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">
-            {lang === 'pt' ? 'Projetos Selecionados' : 'Selected Projects'}
-          </h2>
-          <p className="text-base text-text-secondary leading-relaxed">
-            {lang === 'pt'
-              ? 'Registo de sistemas desenvolvidos entre IA agêntica, modelação de processos (ERP), engenharia de dados e automação industrial.'
-              : 'Production systems spanning agentic AI, business process modeling (ERP), data engineering, and industrial automation.'}
-          </p>
-        </div>
-
-        {/* Specular Spotlight Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PROJECTS.map((proj, idx) => {
-            const desc = lang === 'pt' ? proj.descriptionPt : proj.descriptionEn
-
-            return (
-              <SpotlightCard key={proj.id} className="p-6 sm:p-7 flex flex-col justify-between">
-                <div>
-                  {/* Top metadata row */}
-                  <div className="flex items-center justify-between gap-2 mb-4 font-mono text-xs">
-                    <span className="text-brand-accent">
-                      0{idx + 1} // {proj.tech.split(',')[0]}
-                    </span>
-                    <span className="text-text-tertiary">
-                      {proj.period}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-xl font-bold text-white mb-2 tracking-tight group-hover:text-brand-accent transition-colors">
-                    {proj.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-sm text-text-secondary leading-relaxed mb-6">
-                    {desc}
-                  </p>
-                </div>
-
-                {/* Bottom tech tags & links */}
-                <div className="pt-4 border-t border-border-subtle flex items-center justify-between font-mono text-xs">
-                  <span className="text-text-tertiary text-[11px] truncate max-w-[200px]">
-                    {proj.tech}
-                  </span>
-
-                  <div className="flex items-center gap-3">
-                    {proj.links.map((link) => {
-                      const label = lang === 'pt' ? link.labelPt : link.labelEn
-                      return (
-                        <a
-                          key={link.url}
-                          href={link.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-brand-accent hover:text-white font-sans text-xs font-semibold flex items-center gap-1 transition-colors"
-                        >
-                          <span>{label}</span>
-                          <span className="text-[10px]">↗</span>
-                        </a>
-                      )
-                    })}
-                  </div>
-                </div>
-              </SpotlightCard>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <Section
+      id="projetos"
+      title={lang === 'pt' ? 'Projetos' : 'Projects'}
+      intro={lang === 'pt' ? 'Projetos de estudo e de estágio: agentes de IA, modelação de processos, dados e automação.' : 'Study and internship projects: AI agents, process modeling, data and automation.'}
+    >
+      <ul className="border-t border-border-subtle">
+        {PROJECTS.map((proj) => (
+          <li key={proj.id} className="row group py-10">
+            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-4">
+              <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-text-primary transition-colors group-hover:text-brand-primary">
+                {lang === 'pt' ? proj.titlePt : proj.titleEn}
+              </h3>
+              <span className="text-xs text-text-tertiary whitespace-nowrap">{proj.period}</span>
+            </div>
+            <p className="text-base leading-relaxed text-text-secondary max-w-[62ch] mb-6">
+              {lang === 'pt' ? proj.descriptionPt : proj.descriptionEn}
+            </p>
+            <ProjectFlow id={proj.id} lang={lang} />
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-text-tertiary">
+                {(lang === 'en' && proj.techEn) || proj.tech}
+              </p>
+              <div className="flex gap-5">
+                {proj.links.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm font-medium text-text-primary underline decoration-border-hover underline-offset-8 hover:decoration-brand-accent transition-colors"
+                  >
+                    {lang === 'pt' ? link.labelPt : link.labelEn}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }
