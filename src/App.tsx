@@ -7,20 +7,19 @@ import { Skills } from './components/sections/Skills'
 import { Learning } from './components/sections/Learning'
 import { Contact } from './components/sections/Contact'
 import { Footer } from './components/layout/Footer'
-import { AmbientGlow } from './components/ui/AmbientGlow'
+import { About } from './components/sections/About'
 
 function PortfolioContent() {
   return (
-    <div className="min-h-screen bg-dark-base text-text-primary selection:bg-brand-primary selection:text-white relative">
-      {/* Volumetric Studio Ambient Glow & Blueprint Grid */}
-      <AmbientGlow />
-
+    <div className="min-h-screen bg-dark-base text-text-primary selection:bg-brand-primary selection:text-dark-base relative">
       <div className="relative z-10">
         <Navbar />
 
         <main id="main-content" role="main">
-          {/* 1. Hero with BPMN Diagram */}
+          {/* 1. Hero with scroll-driven constellation */}
           <Hero />
+
+          <About />
 
           {/* 2. Projects (Specular Spotlight Cards) */}
           <Projects />

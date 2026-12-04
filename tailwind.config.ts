@@ -32,15 +32,15 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace'],
       },
       maxWidth: {
         content: '1160px',
         prose: '68ch',
       },
       boxShadow: {
-        glow: '0 0 50px -10px rgba(59, 130, 246, 0.25)',
+        glow: '0 0 50px -10px rgba(242, 183, 5, 0.18)',
         card: '0 4px 20px -2px rgba(0, 0, 0, 0.5)',
       },
       borderRadius: {
