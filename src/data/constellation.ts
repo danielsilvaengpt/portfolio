@@ -40,7 +40,7 @@ export const POINTS: Point[] = [
   point('emb', 'ai', 'skill', 'Embeddings', 'Embeddings', 'Pesquisa semântica e híbrida.', 'Semantic and hybrid search.'),
   point('py', 'ai', 'skill', 'Python', 'Python', 'A minha linguagem principal.', 'My main language.'),
   point('meight', 'ai', 'work', 'Meight', 'Meight', 'Estágio: pesquisa híbrida e embeddings.', 'Internship: hybrid search and embeddings.'),
-  point('mise', 'ai', 'work', 'Mise', 'Mise', 'Sistema multi-agente de receitas com CrewAI.', 'Multi-agent recipe system with CrewAI.'),
+  point('mise', 'ai', 'work', 'Mise', 'Mise', 'Sistema multiagente de receitas com CrewAI.', 'Multi-agent recipe system with CrewAI.'),
   point('derma', 'ai', 'work', 'DermoScan', 'DermoScan', 'Classificador de lesões cutâneas.', 'Skin lesion classifier.'),
   point('bpmn', 'sys', 'skill', 'BPMN', 'BPMN', 'Modelação de processos.', 'Process modeling.'),
   point('erp', 'sys', 'skill', 'ERP', 'ERP', 'Fundamentos.', 'Fundamentals.'),
@@ -51,8 +51,8 @@ export const POINTS: Point[] = [
   point('sql', 'web', 'skill', 'SQL', 'SQL', 'PostgreSQL, MySQL, SQL Server.', 'PostgreSQL, MySQL, SQL Server.'),
   point('cnc', 'metal', 'work', 'CNC', 'CNC', 'Programa em Python feito num estágio.', 'Python program written during an internship.'),
   point('cad', 'metal', 'skill', 'Fusion 360', 'Fusion 360', 'Modelação de peças.', 'Part modeling.'),
-  point('embed', 'next', 'future', 'Embebidos', 'Embedded', 'Sem experiência ainda. Objetivo do mestrado.', 'No experience yet. A goal for the master’s.'),
-  point('edge', 'next', 'future', 'Edge AI', 'Edge AI', 'Sem experiência ainda. Objetivo do mestrado.', 'No experience yet. A goal for the master’s.'),
+  point('embed', 'next', 'future', 'Embebidos', 'Embedded', 'Ainda sem experiência. Objetivo do mestrado.', 'No experience yet. A goal for the master’s.'),
+  point('edge', 'next', 'future', 'Edge AI', 'Edge AI', 'Ainda sem experiência. Objetivo do mestrado.', 'No experience yet. A goal for the master’s.'),
 ]
 
 export const LINKS: [string, string][] = [

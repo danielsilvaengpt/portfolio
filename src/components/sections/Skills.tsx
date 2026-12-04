@@ -11,24 +11,27 @@ export const Skills: React.FC = () => {
       id: 'data-ai',
       titlePt: 'IA & Engenharia de Dados',
       titleEn: 'AI & Data Engineering',
+      skillsPt: ['Python', 'SQL', 'PostgreSQL', 'pgvector', 'Arquiteturas RAG', 'Embeddings', 'Pipelines ETL', 'Power BI'],
       skills: ['Python', 'SQL', 'PostgreSQL', 'pgvector', 'RAG Architectures', 'Embeddings', 'ETL Pipelines', 'Power BI'],
     },
     {
       id: 'erp-is',
       titlePt: 'Sistemas & Processos (ERP)',
       titleEn: 'Systems & Processes (ERP)',
+      skillsPt: ['BPMN 2.0', 'OML / UML', 'Modelação de Processos', 'Fundamentos de ERP', 'Engenharia de Requisitos'],
       skills: ['BPMN 2.0', 'OML / UML', 'Process Modeling', 'ERP Foundations', 'Requirements Engineering'],
     },
     {
       id: 'backend',
-      titlePt: 'Backend & Web Development',
+      titlePt: 'Backend & Desenvolvimento Web',
       titleEn: 'Backend & Web Systems',
       skills: ['FastAPI', 'React 19', 'TypeScript', 'REST APIs', 'PHP', 'MySQL', 'Streamlit'],
     },
     {
       id: 'tools',
-      titlePt: 'Ferramentas & Fluxo',
+      titlePt: 'Ferramentas & Fluxo de Trabalho',
       titleEn: 'DevOps & Tooling',
+      skillsPt: ['Git & GitHub', 'Linha de comandos Linux', 'Noções de Docker', 'CAD (Fusion 360)', 'Interfaces CNC'],
       skills: ['Git & GitHub', 'Linux Shell', 'Docker Basics', 'CAD (Fusion 360)', 'CNC Interfaces'],
     },
   ]
@@ -45,7 +48,7 @@ export const Skills: React.FC = () => {
             <dt className="text-lg font-medium text-text-primary">{lang === 'pt' ? cat.titlePt : cat.titleEn}</dt>
             <dd className="sm:col-span-2">
               <InView className="flex flex-wrap gap-x-6 gap-y-3">
-              {cat.skills.map((skill, i) => (
+              {((lang === 'pt' && cat.skillsPt) || cat.skills).map((skill, i) => (
                 <span key={skill} style={{ animationDelay: `${i * 60}ms` }} className="pop text-base text-text-secondary hover:text-brand-accent transition-colors">
                   {skill}
                 </span>

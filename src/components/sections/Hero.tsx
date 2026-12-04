@@ -6,7 +6,7 @@ const STEPS = [
   {
     titlePt: 'As coisas com que trabalho',
     titleEn: 'The things I work with',
-    textPt: 'Juntei-as por área: IA e dados, processos e ERP, web, e CNC e CAD.',
+    textPt: 'Juntei-as por área: IA e dados, processos e ERP, web e, por fim, CNC e CAD.',
     textEn: 'I grouped them by area: AI and data, processes and ERP, web, and CNC and CAD.',
   },
   {
@@ -18,7 +18,7 @@ const STEPS = [
   {
     titlePt: 'O que ainda não sei',
     titleEn: 'What I do not know yet',
-    textPt: 'Ainda não trabalhei com sistemas embebidos nem Edge AI. Quero aprender no mestrado.',
+    textPt: 'Ainda não trabalhei com sistemas embebidos nem com Edge AI. Quero aprender essas áreas no mestrado.',
     textEn: 'I have not worked with embedded systems or Edge AI yet. I want to learn them in the master’s.',
   },
 ]
@@ -62,7 +62,7 @@ export const Hero: React.FC = () => {
           </p>
           <p className="text-sm sm:text-base text-text-secondary leading-relaxed mb-5">
             {pt
-              ? 'Num estágio programei uma máquina CNC de pinos, e a animação vem daí. Faz scroll para veres o resto.'
+              ? 'Num estágio, programei uma máquina CNC de matriz de pinos, e foi daí que veio esta animação. Desce a página para veres o resto.'
               : 'In an internship I programmed a pin-array CNC machine, which inspired this animation. Scroll for the rest.'}
           </p>
           <div className="flex flex-wrap gap-3">

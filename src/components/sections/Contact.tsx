@@ -19,12 +19,12 @@ export const Contact: React.FC = () => {
         />
         <p className="text-lg leading-relaxed text-text-secondary max-w-[52ch] mb-2">
           {pt
-            ? 'Procuro trabalho como júnior em IA, que quero conciliar com o mestrado a partir de 2027.'
+            ? 'Procuro uma oportunidade como júnior em IA, que possa conciliar com o mestrado a partir de 2027.'
             : 'Looking for a junior AI role that I can combine with a master’s degree from 2027.'}
         </p>
         <p className="text-sm text-text-tertiary mb-14">
           {pt
-            ? 'Disponibilidade presencial, híbrida ou 100% remota em Portugal ou internacionalmente.'
+            ? 'Disponível para trabalho presencial, híbrido ou remoto, em Portugal ou no estrangeiro.'
             : 'Available for on-site, hybrid, or remote positions in Portugal or globally.'}
         </p>
 

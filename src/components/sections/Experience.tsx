@@ -11,7 +11,7 @@ export const Experience: React.FC = () => {
       period: '2026',
       titlePt: 'Estágio Curricular — Meight',
       titleEn: 'Engineering Internship — Meight',
-      descPt: 'Integração na equipa de dados no projeto de Pesquisa Híbrida (Hybrid Search com pgvector) e conceção de ferramenta interna de onboarding operacional de clientes.',
+      descPt: 'Integração na equipa de dados no projeto de Pesquisa Híbrida com pgvector e conceção de uma ferramenta interna para a integração de novos clientes.',
       descEn: 'Collaborated on hybrid search architecture (sparse + dense retrieval on pgvector) and developed internal customer onboarding workflow tooling.',
     },
     {

@@ -14,11 +14,11 @@
     "tagline": "“Da programação aos agentes.”",
     "downloadCv": "Descarregar CV",
     "exploreWork": "Ver Percurso",
-    "scrollDown": "Rolar para baixo"
+    "scrollDown": "Descer"
   },
   "about": {
     "title": "Sobre mim",
-    "pullQuote": "Segui sempre a programação. Agora quero trabalhar com Inteligência Artificial.",
+    "pullQuote": "Sempre segui a área da programação. Agora quero trabalhar com Inteligência Artificial.",
     "p1": "Sou licenciado em Engenharia Informática pelo ISEC e estou a começar a carreira. No estágio na Meight trabalhei com pesquisa híbrida e embeddings, e continuo a aprender sobre RAG e agentes de IA. Tenho também fundamentos de ERP e modelação de processos.",
     "p2": "Em 2027 quero iniciar um mestrado focado em IA, sistemas embebidos e Edge AI. As duas últimas são áreas novas para mim, que quero aprender de raiz.",
     "factoids": {
