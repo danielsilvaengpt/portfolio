@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0}body{background:#000;color:#f0ece4;font:400 18px/1.5 A;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}#ui{position:absolute;inset:0}
+header{position:absolute;inset:0 0 auto;padding:34px 56px;display:grid;grid-template-columns:1fr auto 1fr;font-size:16px;color:#cfc9bf}header b{font-weight:600;color:#fff}nav,.r{display:flex;gap:30px}.r{justify-content:flex-end;gap:20px}.r a:first-child:not(:only-child){margin-right:14px}
+header a{opacity:.72}header .on{opacity:1;color:#fff}
+h1{font-weight:600;font-stretch:112%;letter-spacing:-.03em;line-height:1;color:#fff}
+.cap{position:absolute;left:56px;right:56px;bottom:112px;display:grid;grid-template-columns:5fr 5fr 3fr;gap:48px;align-items:start}.cap h1{font-size:58px;margin-top:-6px}.cap p{font-size:19px;line-height:1.45;color:#dcd6cc;max-width:27em}.meta p{font-size:16px;color:#aaa49a}.meta .lk a{color:#fff;border-bottom:1px solid #fff7;margin-right:22px}.meta .lk{margin-top:10px}
+.ct{grid-template-columns:7fr 5fr 2.4fr;bottom:72px;align-items:end}.ct h1{font-size:46px}
+.rail{position:absolute;left:56px;right:56px;bottom:38px;display:grid;grid-template-columns:repeat(5,1fr);font-size:15px;color:#8f897f}.rail a{padding-top:14px;border-top:1px solid #ffffff2b;position:relative}.rail .on{color:#fff}.rail .on i{position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:9px;background:#ffe3b8;box-shadow:0 0 22px 7px #ffca8088}
+.hero{position:absolute;left:56px;right:56px;bottom:52px;display:grid;grid-template-columns:1fr auto;gap:8px 40px;align-items:end;color:#cfc9bf}.big{font-size:32px;line-height:1.15;color:#fff;font-weight:500;letter-spacing:-.02em}.hero .big{grid-row:1}.hero p:nth-child(2){grid-row:2}.act{display:flex;gap:28px;align-items:center;grid-row:1/3;grid-column:2}.btn{background:#f6efe4;color:#14110d;padding:15px 28px;border-radius:40px;font-weight:600}.u{color:#fff;border-bottom:1px solid #fff8}
+.drag{position:absolute;left:56px;top:150px;display:flex;align-items:center;gap:16px;color:#fff;font-size:16px}.drag i{width:14px;height:14px;border-radius:9px;background:#fff1d8;box-shadow:0 0 0 9px #ffdca822,0 0 40px 16px #ffca8077;margin-left:9px}
+.line{position:absolute;left:56px;bottom:64px;font-size:30px;line-height:1.25;color:#efe8dc;letter-spacing:-.01em}
+.page{position:absolute;inset:132px 56px 0}.page>h1{font-size:92px}.rows{margin-top:44px}.rows>div{display:grid;grid-template-columns:5fr 6fr 1.3fr;gap:40px;padding:20px 0;border-top:1px solid #ffffff26;align-items:baseline;color:#b9b3a8}.rows h2,.cols h2{font-weight:500;font-size:27px;letter-spacing:-.02em;color:#e9e3d8;line-height:1.15}.rows .on h2{color:#fff}.rows p{max-width:33em;line-height:1.42}.rows span{text-align:right}
+.about>h1{font-size:68px;line-height:1.04;max-width:18em}.cols{margin-top:62px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}.cols h2{font-size:18px;letter-spacing:0;margin-bottom:12px;color:#fff}.cols p{color:#c3bdb2;line-height:1.72}
+@media(max-width:500px){header{padding:22px;grid-template-columns:1fr auto}.mb{position:absolute;left:22px;right:22px;bottom:34px;color:#cfc9bf;font-size:16px;display:grid;gap:12px}.mb h1{font-size:46px}.big{font-size:32px}.act{margin-top:8px;grid-row:auto;grid-column:auto}.dim{color:#a19b90;font-size:15px}}
+header{isolation:isolate}header::before{content:'';position:absolute;inset:0 0 auto;height:190px;z-index:-1;background:linear-gradient(#070707d8,#07070788 45%,transparent)}header a{opacity:.85}
+.rows{width:70%}.rows>div{grid-template-columns:5fr 7fr 1.6fr}.about>h1{max-width:15em;font-size:64px}.cols{width:74%;gap:28px}.cap h1{font-size:54px}.drag{top:auto;bottom:178px;display:none}
+@media(max-width:500px){.act{grid-column:1!important;grid-row:auto!important}header::before{height:130px;background:linear-gradient(#070707f5 30%,#07070799 60%,transparent)}}</style><canvas id="c"></canvas><div id="ui"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import{render,shards}from'./scene.js';import{Vector3 as V}from'three';import{pages}from'./pages.js'
+const q=new URLSearchParams(location.search),P=pages[q.get('p')],W=innerWidth,H=innerHeight,d=devicePixelRatio
+const pieces=await(await fetch('pieces.json')).json(),v=a=>new V(...a)
+const o={ss:1.25,...P.scene};for(const k of['K','L','C','A','cam','look'])if(o[k])o[k]=v(o[k]);o.L??=o.K
+o.geo=shards(pieces[P.shape],o.K,o.C,o.scale??1,o)
+render(document.getElementById('c'),Math.round(W*d),Math.round(H*d),o)
+document.getElementById('ui').innerHTML=P.html??'';await document.fonts.ready;document.title='ok'
+</script>
