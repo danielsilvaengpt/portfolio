@@ -6,19 +6,16 @@ Portfólio pessoal bilingue (PT/EN): IA, RAG e agentes, projetos, percurso e con
 
 ## Tecnologias
 
-React, TypeScript, Vite, Tailwind CSS e WebGL 2, sem bibliotecas 3D.
+React, TypeScript, Vite e Tailwind CSS. A animação e os desenhos são feitos sem bibliotecas.
 
 ## Como funciona
 
-A sombra é verdadeira. Cada silhueta foi partida em fragmentos, e cada fragmento está suspenso algures na linha que vai da luz até ao seu lugar na parede. Vistos da luz, tapam exatamente o desenho. De qualquer outro ponto, são só pedaços soltos.
+O site é uma só página com dois lados, separados por uma linha: à esquerda o resultado, à direita o que está por trás. A linha acompanha o scroll e pode ser arrastada, ou movida com as setas do teclado.
 
-- `src/shadow/scenes.ts`: onde estão a luz, os fragmentos e a sombra em cada cena.
-- `src/shadow/geometry.ts`: suspende os fragmentos.
-- `src/shadow/stage.ts` e `shaders.ts`: desenham a sala.
-- `src/shadow/director.ts`: escolhe a cena a partir do scroll e do ponteiro, e baixa a resolução em máquinas lentas.
-- `scripts/shapes.py`: cria as silhuetas (`src/shadow/pieces.json`).
-
-A página `#tudo` tem o mesmo conteúdo em texto simples. Também aparece quando o browser não tem WebGL 2.
+- `src/split/`: a linha (`line.ts`) e os dois lados da página (`side.tsx`). A página é desenhada duas vezes; a de trás é só visual e está escondida dos leitores de ecrã.
+- `src/figures/`: o desenho que está por trás de cada projeto, com as mesmas medidas da imagem da frente (1200 × 684).
+- `public/assets/work/`: capturas dos projetos. A imagem usada no DermoScan foi gerada por computador; o resultado e as ativações da rede vêm do modelo treinado.
+- `scripts/name.py`: tira da letra os contornos e os pontos do nome.
 
 ## Correr localmente
 
@@ -35,7 +32,7 @@ Cada push para `main` publica o site no GitHub Pages (`.github/workflows/deploy.
 
 ## Onde está o conteúdo
 
-- Projetos: `src/data/projects.ts` (a ordem tem de ser a das cenas)
+- Projetos: `src/data/projects.ts`; a imagem e o desenho de cada um ligam-se em `FIGURES`, em `src/components/Page.tsx`
 - Percurso: `src/data/path.ts`; tarefas dos estágios: `src/data/experience.ts`
 - Competências: `src/data/skills.ts`
 - Próximos passos: `src/data/direction.ts`
