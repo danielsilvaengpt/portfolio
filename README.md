@@ -6,13 +6,19 @@ Portfólio pessoal bilingue (PT/EN): IA, RAG e agentes, projetos, percurso e con
 
 ## Tecnologias
 
-React, TypeScript, Vite, Tailwind CSS e Framer Motion.
+React, TypeScript, Vite, Tailwind CSS e WebGL 2, sem bibliotecas 3D.
 
 ## Como funciona
 
-A página organiza-se por significado. As palavras da abertura estão dispostas por proximidade semântica, e escolher uma competência reordena o percurso.
+A sombra é verdadeira. Cada silhueta foi partida em fragmentos, e cada fragmento está suspenso algures na linha que vai da luz até ao seu lugar na parede. Vistos da luz, tapam exatamente o desenho. De qualquer outro ponto, são só pedaços soltos.
 
-As distâncias são calculadas antes, com o `all-MiniLM-L6-v2`, e guardadas em `src/meaning/meaning.json`. Depois de mudar textos, competências ou o vocabulário, é preciso correr `scripts/embed.py` de novo (as instruções estão no ficheiro).
+- `src/shadow/scenes.ts`: onde estão a luz, os fragmentos e a sombra em cada cena.
+- `src/shadow/geometry.ts`: suspende os fragmentos.
+- `src/shadow/stage.ts` e `shaders.ts`: desenham a sala.
+- `src/shadow/director.ts`: escolhe a cena a partir do scroll e do ponteiro, e baixa a resolução em máquinas lentas.
+- `scripts/shapes.py`: cria as silhuetas (`src/shadow/pieces.json`).
+
+A página `#tudo` tem o mesmo conteúdo em texto simples. Também aparece quando o browser não tem WebGL 2.
 
 ## Correr localmente
 
@@ -29,9 +35,9 @@ Cada push para `main` publica o site no GitHub Pages (`.github/workflows/deploy.
 
 ## Onde está o conteúdo
 
-- Projetos: `src/data/projects.ts`
-- Tarefas dos estágios: `src/data/experience.ts`
-- Percurso completo: `src/data/works.ts`
-- Competências, e onde foram usadas: `src/data/skills.ts`
-- Palavras da abertura: `scripts/vocabulary.txt`
+- Projetos: `src/data/projects.ts` (a ordem tem de ser a das cenas)
+- Percurso: `src/data/path.ts`; tarefas dos estágios: `src/data/experience.ts`
+- Competências: `src/data/skills.ts`
+- Próximos passos: `src/data/direction.ts`
+- Contactos: `src/data/contact.ts`
 - CVs: `public/assets/cv/`

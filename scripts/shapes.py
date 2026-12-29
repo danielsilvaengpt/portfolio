@@ -1,3 +1,9 @@
+"""Cuts every silhouette into shards and writes src/shadow/pieces.json.
+
+Run from the project root after `npm ci`:
+    pip install shapely fonttools brotli mapbox_earcut numpy
+    python scripts/shapes.py
+"""
 import json, math
 import numpy as np
 from fontTools.ttLib import TTFont
@@ -8,7 +14,7 @@ from shapely.ops import unary_union, voronoi_diagram
 from shapely import affinity
 import mapbox_earcut as earcut
 
-FD='/home/user/portfolio/node_modules/@fontsource-variable/archivo/files/'
+FD='node_modules/@fontsource-variable/archivo/files/'
 def font(w,wd):
     f=TTFont(FD+'archivo-latin-wdth-normal.woff2'); f.flavor=None
     return instantiateVariableFont(f,{'wght':w,'wdth':wd})
@@ -99,7 +105,7 @@ def flow():
     return unary_union(ps)
 f2=font(700,110)
 images={'name':(norm(name,h=3.0),190),'mise':(norm(mise(),h=3.1),120),'ship':(norm(ship(),w=5.4),170),'lens':(norm(lens(),h=3.3),130),
- 'pins':(norm(pins(),w=5.2),150),'flow':(norm(flow(),w=5.6),110),'ola':(norm(text(f2,'Olá.',-10),h=2.7),130)}
+ 'pins':(norm(pins(),w=5.2),150),'flow':(norm(flow(),w=5.6),110),'ola':(norm(text(f2,'Olá.',-10),h=2.7),130),'hello':(norm(text(f2,'Hello.',-10),w=7.0),130)}
 rng=np.random.default_rng(5); out={}
 for k,(g,n) in images.items():
     a,b,c,d=g.bounds; pts=[]
@@ -118,14 +124,6 @@ for k,(g,n) in images.items():
             rings=[list(q.exterior.coords)[:-1]]+[list(r.coords)[:-1] for r in q.interiors]
             v=np.array([p for r in rings for p in r]); e=np.cumsum([len(r) for r in rings]).astype(np.uint32)
             t=earcut.triangulate_float64(v,e)
-            ps.append({'v':np.round(v,4).tolist(),'r':e.tolist(),'t':t.tolist()})
+            ps.append([np.round(v*1000).astype(int).ravel().tolist(),e.tolist(),t.tolist()])
     out[k]=ps; print(k,len(ps),[round(x,2) for x in g.bounds])
-json.dump(out,open('pieces.json','w'))
-from PIL import Image,ImageDraw
-im=Image.new('RGB',(1500,800),'#ddd');dr=ImageDraw.Draw(im)
-for j,(k,ps) in enumerate(out.items()):
-    ox,oy=190+(j%4)*370,200+(j//4)*380
-    for p in ps:
-        s=rng.integers(20,130)
-        for i in range(0,len(p['t']),3): dr.polygon([(ox+p['v'][q][0]*62,oy-p['v'][q][1]*62) for q in p['t'][i:i+3]],fill=(int(s),)*3)
-im.save('pieces.png')
+json.dump(out,open('src/shadow/pieces.json','w'),separators=(',',':'))

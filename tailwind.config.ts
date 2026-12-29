@@ -1,51 +1,17 @@
 import type { Config } from 'tailwindcss'
 
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        dark: {
-          base: 'var(--bg-base)',
-          surface: 'var(--bg-surface)',
-          elevated: 'var(--bg-elevated)',
-          wash: 'var(--bg-wash)',
-        },
-        border: {
-          subtle: 'var(--border-subtle)',
-          hover: 'var(--border-hover)',
-          accent: 'var(--border-accent)',
-        },
-        text: {
-          primary: 'var(--text-primary)',
-          secondary: 'var(--text-secondary)',
-          tertiary: 'var(--text-tertiary)',
-        },
-        brand: {
-          primary: 'var(--brand-primary)',
-          glow: 'var(--brand-glow)',
-          accent: 'var(--brand-accent)',
-        },
+        night: 'var(--night)',
+        ink: 'var(--ink)',
+        body: 'var(--body)',
+        soft: 'var(--soft)',
+        line: 'var(--line)',
       },
-      fontFamily: {
-        sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
-        mono: ['ui-monospace', 'monospace'],
-      },
-      maxWidth: {
-        content: '1320px',
-        prose: '68ch',
-      },
-      boxShadow: {
-        glow: '0 0 50px -10px rgba(242, 183, 5, 0.18)',
-        card: '0 4px 20px -2px rgba(0, 0, 0, 0.5)',
-      },
-      borderRadius: {
-        card: '12px',
-      }
+      fontFamily: { sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'] },
     },
   },
   plugins: [],

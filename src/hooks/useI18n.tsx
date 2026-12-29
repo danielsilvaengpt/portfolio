@@ -21,15 +21,19 @@ const I18nContext = createContext<I18nContextType | undefined>(undefined)
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('portfolio-lang') as Lang | null
-      if (stored === 'pt' || stored === 'en') return stored
+      try {
+        const stored = localStorage.getItem('portfolio-lang')
+        if (stored === 'pt' || stored === 'en') return stored
+      } catch { /* storage is blocked */ }
     }
     return 'pt' // default to Portuguese
   })
 
   useEffect(() => {
     document.documentElement.lang = lang
-    localStorage.setItem('portfolio-lang', lang)
+    try {
+      localStorage.setItem('portfolio-lang', lang)
+    } catch { /* storage is blocked */ }
   }, [lang])
 
   const toggleLang = () => {
