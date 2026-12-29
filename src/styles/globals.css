@@ -24,7 +24,7 @@
 /* Two sides: each is the paper of the other's ink */
 .side { background: var(--page); color: var(--ink); }
 .front { --page: #fff; --ink: #0b1f5e; --text: #35457a; --quiet: #56648f; --line: #ccd4ea; }
-.behind { --page: #0b1f5e; --ink: #fff; --text: #d3dcfb; --quiet: #a9b9ee; --line: #3d54a3; --draw: #a9bcff; }
+.behind { --page: #0b1f5e; --ink: #fff; --text: #d3dcfb; --quiet: #a9b9ee; --line: #3d54a3; --draw: #a9bcff; --signal: #8df0ff; }
 .behind ::selection { background: #fff; color: #0b1f5e; }
 
 .wrap { padding-inline: clamp(1.5rem, 3.9vw, 5rem); }
@@ -69,6 +69,12 @@ a.quiet:hover, button.quiet:hover { color: var(--ink); }
 .drawing .faint { opacity: 0.55; }
 .drawing .faint2 { opacity: 0.75; }
 .drawing .solid { fill: #fff; }
+.flow { fill: none; stroke: var(--signal); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 12 148; stroke-dashoffset: 160; animation: flow 1.7s linear infinite paused; }
+.live .flow { animation-play-state: running; }
+@keyframes flow { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .flow { display: none; } }
+.pins { position: relative; height: 100%; }
+.pins canvas, .pins svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .drawing .bar { fill: none; stroke: #5670c8; stroke-width: 7; }
 .drawing text { fill: #d3dcfb; font-size: 19px; }
 .drawing .h { fill: #fff; font-size: 27px; font-weight: 640; letter-spacing: -0.02em; }
@@ -108,8 +114,11 @@ a.quiet:hover, button.quiet:hover { color: var(--ink); }
 
 .menu { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; margin: 0; }
 
-.handle { position: fixed; z-index: 20; top: 0; bottom: 0; left: 0; width: 28px; margin-left: -14px; cursor: ew-resize; touch-action: pan-y; user-select: none; outline: none; }
-.handle::before { content: ''; position: absolute; inset-block: 0; left: 13px; width: 2px; background: #fff; }
+/* It can be taken hold of below the menu; its light goes all the way up */
+.handle { position: fixed; z-index: 40; top: 5rem; bottom: 0; left: 0; width: 28px; margin-left: -14px; cursor: ew-resize; touch-action: pan-y; user-select: none; outline: none; }
+.handle::before { content: ''; position: absolute; inset-block: -5rem 0; pointer-events: none; left: 13px; width: 2px; background: #a5f3ff; box-shadow: 0 0 14px 1px #5ce1ff; }
+.beam { position: absolute; inset-block: -5rem 0; left: 15px; width: 230px; transform-origin: left; opacity: 0.5; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(90deg, rgb(86 205 255 / 0.5), rgb(70 140 255 / 0.17) 35%, transparent); }
+.at-edge .beam { visibility: hidden; }
 .handle.at-edge::before { opacity: 0; }
 .pill { position: absolute; left: 14px; bottom: 1.6rem; display: grid; grid-template-columns: 6.2rem 26px 6.2rem; align-items: center; height: 3rem; border-radius: 6px; font-weight: 600; font-size: 0.97rem; line-height: 3rem; text-align: center; color: #0b1f5e; background: #fff; box-shadow: 0 0 0 1.5px #0b1f5e, 0 0 0 3px #fff; overflow: visible; }
 @media (max-height: 700px) { .pill { bottom: 0.9rem; } }

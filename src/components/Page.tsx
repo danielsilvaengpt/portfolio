@@ -11,14 +11,14 @@ import { Shot } from '../figures/parts'
 import { MiseBehind } from '../figures/Mise'
 import { PortBehind } from '../figures/Port'
 import { DermBehind } from '../figures/Derm'
-import { PinsBehind, PinsFront } from '../figures/Pins'
+import { PinsBehind, PinsFront } from '../figures/PinBed'
 import { OptimaBehind } from '../figures/Optima'
 
 const FIGURES: Record<string, { front: (alt: string) => React.ReactNode; behind: (pt: boolean) => React.ReactNode }> = {
   'mise-recipe-agents': { front: (alt) => <Shot name="mise" alt={alt} />, behind: (pt) => <MiseBehind pt={pt} /> },
   'bi-porto': { front: (alt) => <Shot name="port" alt={alt} />, behind: (pt) => <PortBehind pt={pt} /> },
   dermoscan: { front: (alt) => <Shot name="derm" alt={alt} />, behind: (pt) => <DermBehind pt={pt} /> },
-  'cnc-controller': { front: () => <PinsFront />, behind: (pt) => <PinsBehind pt={pt} /> },
+  'cnc-controller': { front: (alt) => <PinsFront alt={alt} />, behind: (pt) => <PinsBehind pt={pt} /> },
   'bpm-optima': { front: (alt) => <Shot name="optima" alt={alt} />, behind: (pt) => <OptimaBehind pt={pt} /> },
 }
 

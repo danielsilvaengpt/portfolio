@@ -15,6 +15,7 @@ export function Handle({ ref, pill }: { ref: Ref<HTMLDivElement>; pill: Ref<HTML
       aria-valuenow={60}
       aria-orientation="horizontal"
     >
+      <i className="beam" />
       <div ref={pill} className="pill">
         <span data-to="1">{pt ? 'Resultado' : 'Result'}</span>
         <svg viewBox="0 0 26 12" aria-hidden="true"><path d="M7 1L2 6l5 5M19 1l5 5-5 5" /></svg>

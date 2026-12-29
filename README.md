@@ -15,6 +15,8 @@ O site é uma só página com dois lados, separados por uma linha: à esquerda o
 - `src/split/`: a linha (`line.ts`) e os dois lados da página (`side.tsx`). A página é desenhada duas vezes; a de trás é só visual e está escondida dos leitores de ecrã.
 - `src/figures/`: o desenho que está por trás de cada projeto, com as mesmas medidas da imagem da frente (1200 × 684).
 - `public/assets/work/`: capturas dos projetos. A imagem usada no DermoScan foi gerada por computador; o resultado e as ativações da rede vêm do modelo treinado.
+- `src/figures/pins.ts`: a cama de pinos, calculada e desenhada em tempo real nos dois lados.
+- `src/figures/bend.ts`: os pontos do nome afastam-se do rato, nos dois lados ao mesmo tempo.
 - `scripts/name.py`: tira da letra os contornos e os pontos do nome.
 
 ## Correr localmente

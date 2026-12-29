@@ -1,4 +1,4 @@
-import { Board, Lines } from './parts'
+import { Board, Flow, Lines } from './parts'
 
 const OUT = [695.5, 798.7, 901.9, 1005, 1108]
 const P = [0, 97.9, 0, 0, 2.1]
@@ -19,6 +19,7 @@ export function DermBehind({ pt }: { pt: boolean }) {
       <path d="M640 176H1169" className="l2" />
       {units.map((x) => <path key={x} d={`M${x} 176V218`} className="l" />)}
       {units.map((x) => <circle key={x} cx={x} cy="222" r="5" className="solid" />)}
+      <Flow d={'M580 176H1169' + units.map((x) => `M${x} 176V222L${OUT[1]} 396`).join('')} />
       {OUT.map((x, i) => (
         <g key={x}>
           <circle cx={x} cy="419" r="22" className={i === 1 ? 'solid' : 'l2 fill'} />

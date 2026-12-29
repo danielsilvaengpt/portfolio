@@ -1,4 +1,4 @@
-import { Board, Lines } from './parts'
+import { Board, Flow, Lines } from './parts'
 
 // Each part of the recipe ticket, in the same place, and the agent that writes it
 export function MiseBehind({ pt }: { pt: boolean }) {
@@ -36,12 +36,14 @@ export function MiseBehind({ pt }: { pt: boolean }) {
         <g key={title as string}>
           <path d={`M470 ${from[i] - 8}H590V${to[i]}H700`} className="l2" />
           <path d={`M692 ${to[i] - 5}l9 5l-9 5`} className="l2" />
+          <Flow d={`M470 ${from[i] - 8}H590V${to[i]}H700`} />
           <circle cx="100" cy={from[i] - 9} r="7" className="solid" />
           <text x="130" y={from[i]} className="h">{title}</text>
           <Lines x={130} y={from[i] + 32} lines={text as string[]} />
         </g>
       ))}
       <path d={`M100 ${from[0] + 4}V${from[3] - 22}`} className="l2" />
+      <Flow d={`M100 ${from[0] + 4}V${from[3] - 22}`} />
     </Board>
   )
 }

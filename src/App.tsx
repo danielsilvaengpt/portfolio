@@ -5,6 +5,9 @@ import { Page } from './components/Page'
 import { Split } from './split/side'
 import { Handle } from './split/Handle'
 import { startLine } from './split/line'
+import { startBend } from './figures/bend'
+import { startPins } from './figures/pins'
+import { watch } from './split/watch'
 
 function Site() {
   const root = useRef<HTMLDivElement>(null)
@@ -15,13 +18,13 @@ function Site() {
   const toggle = useCallback((id: string) => setOpen((o) => (o === id ? null : id)), [])
 
   useLayoutEffect(() => {
-    const stop = startLine(root.current!, handle.current!, pill.current!)
+    const stops = [startLine(root.current!, handle.current!, pill.current!), startBend(), startPins(), watch()]
     const go = () => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }) }
     go()
     const at = scrollY
     // The font changes the height of what comes before
     if (at) document.fonts.ready.then(() => { if (Math.abs(scrollY - at) < 4) go() })
-    return stop
+    return () => stops.forEach((stop) => stop())
   }, [])
 
   return (

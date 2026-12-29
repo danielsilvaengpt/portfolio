@@ -1,4 +1,4 @@
-import { Board, Lines } from './parts'
+import { Board, Flow, Lines } from './parts'
 
 // Every panel of the dashboard becomes the table that feeds it
 export function PortBehind({ pt }: { pt: boolean }) {
@@ -50,6 +50,7 @@ export function PortBehind({ pt }: { pt: boolean }) {
       <path d="M780 583H850" className="l2" />
       <rect x="850" y="520" width="172" height="126" className="l2" />
       <Lines x={864} y={550} lines={['empresabarco', 'nome', 'pais']} gap={27} />
+      <Flow d="M88 386V432M640 384V404H197V432M640 384V404H265V432M640 384V404H328V432M1124 432V366M387 520V480M532 520V480M704 520V480M850 583H780" />
       <Lines x={1046} y={550} lines={['MySQL', '+ CSV', '+ Python']} gap={27} className="h2" />
     </Board>
   )

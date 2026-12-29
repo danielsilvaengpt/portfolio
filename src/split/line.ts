@@ -23,6 +23,8 @@ export function startLine(root: HTMLElement, handle: HTMLElement, pill: HTMLElem
   let ready = still
   let last = 0
   let frame = 0
+  let glow = 0
+  const beam = handle.querySelector<HTMLElement>('.beam')!
 
   const top = (el: Element) => el.getBoundingClientRect().top + scrollY
 
@@ -92,13 +94,20 @@ export function startLine(root: HTMLElement, handle: HTMLElement, pill: HTMLElem
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016)
     last = now
     if (held && !held.stay && !still && Math.abs(scrollY - held.y) > innerHeight * 0.7) held = null
+    const before = x
     const goal = held ? held.x : ready ? planned() : 1
     const rest = goal - x
     x = still || dragging ? goal : x + rest * (1 - Math.exp(-dt * (intro ? 2.6 : 9)))
     if (intro && ready && Math.abs(rest) < 0.004) intro = false
     if (Math.abs(goal - x) < 0.0004) x = goal
+    // The faster the line goes, the further its light reaches
+    const pace = Math.min(1, Math.abs(x - before) / dt / 1.2)
+    glow += (Math.max(pace, dragging ? 0.45 : 0) - glow) * Math.min(1, dt * 7)
+    if (glow < 0.004) glow = 0
+    beam.style.transform = `scaleX(${(1 + glow * 1.5).toFixed(3)})`
+    beam.style.opacity = (0.5 + glow * 0.5).toFixed(3)
     draw()
-    frame = x === goal && !dragging ? 0 : requestAnimationFrame(tick)
+    frame = x === goal && !dragging && !glow ? 0 : requestAnimationFrame(tick)
   }
   function wake() {
     if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick) }

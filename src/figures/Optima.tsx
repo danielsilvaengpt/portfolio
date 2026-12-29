@@ -1,4 +1,4 @@
-import { Board, Lines } from './parts'
+import { Board, Flow, Lines } from './parts'
 
 type Task = [x: number, y: number, lines: string[], done?: boolean]
 // The part of the BPMN model where the quotation is worked out. Filled: what the application now does.
@@ -35,8 +35,8 @@ export function OptimaBehind({ pt }: { pt: boolean }) {
     <Board>
       <path d="M10 14H1190V670H10ZM10 242H1190M10 462H1190" className="l" />
       {lanes.map((l, i) => <text key={l} x="30" y={[222, 442, 650][i]}>{l}</text>)}
-      <path d="M232 125H254M302 125V345H250M278 149V594H560M412 345H440M488 345H512V301H560M512 345V401H560M722 301H752V149M722 401H752M722 594H752V301M776 125H800M962 125H976M986 101V81H1018M986 149V197H1018" className="l2" />
-      <path d="M302 125H278" className="l2" />
+      <path d="M232 125H254M278 149V200H331V312M278 149V200H232V594H560M412 345H440M488 345H512V301H560M512 345V401H560M722 301H752V149M722 401H752M722 594H752V301M776 125H800M986 101V81H1018M986 149V197H1018" className="l2" />
+      <Flow d="M232 125H278V200H331V312M278 149V200H232V594H560M412 345H512V301H560M722 301H752V125H800M722 594H752V125H800M986 101V81H1018" />
       {gate(278, 125, true)}{gate(464, 345)}{gate(752, 125, true)}{gate(986, 125)}
       {tasks.map(([x, y, lines, done]) => (
         <g key={`${x}-${y}`}>
