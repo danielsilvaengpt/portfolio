@@ -1,5 +1,4 @@
 import React from 'react'
-import { InView } from '../ui/InView'
 import { Section } from '../ui/Section'
 import { useI18n } from '../../hooks/useI18n'
 
@@ -43,23 +42,13 @@ export const Skills: React.FC = () => {
   ]
 
   return (
-    <Section
-      id="competencias"
-      title={lang === 'pt' ? 'Competências' : 'Skills'}
-      intro={lang === 'pt' ? 'O que uso e o que estou a aprender, em estágios e projetos.' : 'What I use and what I am learning, across internships and projects.'}
-    >
-      <dl className="border-t border-border-subtle">
+    <Section id="competencias" title={lang === 'pt' ? 'Competências' : 'Skills'}>
+      <dl className="space-y-6">
         {skillCategories.map((cat) => (
-          <div key={cat.id} className="row grid grid-cols-1 sm:grid-cols-3 gap-4 py-8">
-            <dt className="text-lg font-medium text-text-primary">{lang === 'pt' ? cat.titlePt : cat.titleEn}</dt>
-            <dd className="sm:col-span-2">
-              <InView className="flex flex-wrap gap-x-6 gap-y-3">
-              {((lang === 'pt' && cat.skillsPt) || cat.skills).map((skill, i) => (
-                <span key={skill} style={{ animationDelay: `${i * 60}ms` }} className="pop text-base text-text-secondary hover:text-brand-accent transition-colors">
-                  {skill}
-                </span>
-              ))}
-              </InView>
+          <div key={cat.id} className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-1 sm:gap-4">
+            <dt className="text-sm font-medium text-text-primary">{lang === 'pt' ? cat.titlePt : cat.titleEn}</dt>
+            <dd className="text-sm leading-relaxed text-text-secondary">
+              {((lang === 'pt' && cat.skillsPt) || cat.skills).join(' · ')}
             </dd>
           </div>
         ))}

@@ -16,18 +16,18 @@ function PortfolioContent() {
         <Navbar />
 
         <main id="main-content" role="main">
-          {/* 1. Hero with scroll-driven constellation */}
+          {/* 1. Hero */}
           <Hero />
 
           <About />
 
-          {/* 2. Projects (Specular Spotlight Cards) */}
+          {/* 2. Projects */}
           <Projects />
 
           {/* 3. Experience & Education Timeline */}
           <Experience />
 
-          {/* 4. Skills (Domain Grid) */}
+          {/* 4. Skills */}
           <Skills />
 
           {/* 5. Currently Learning (Roadmap) */}

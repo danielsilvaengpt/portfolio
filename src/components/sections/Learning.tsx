@@ -1,5 +1,4 @@
 import React from 'react'
-import { InView } from '../ui/InView'
 import { Section } from '../ui/Section'
 import { useI18n } from '../../hooks/useI18n'
 
@@ -35,35 +34,18 @@ export const Learning: React.FC = () => {
   const pt = lang === 'pt'
 
   return (
-    <Section
-      id="aprender"
-      title={pt ? 'Para onde vou' : 'Where I am heading'}
-      intro={
-        pt
-          ? 'O que já estou a fazer, o que planeio e o que ainda não sei.'
-          : 'What I am doing, what I plan, and what I do not know yet.'
-      }
-    >
-      <InView>
-      <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6">
-        {STEPS.map((step, i) => (
-          // Solid line for what is under way, dashed for what has not started
-          <li
-            key={step.titleEn}
-            style={{ '--i': i } as React.CSSProperties}
-            className={`step pt-6 ${i === 0 ? 'step-now' : ''}`}
-          >
-            <p className={`text-xs mb-3 ${i === 0 ? 'text-brand-accent' : 'text-text-tertiary'}`}>
-              {pt ? step.whenPt : step.whenEn}
-            </p>
-            <h3 className="text-xl font-medium tracking-tight text-text-primary mb-3">
-              {pt ? step.titlePt : step.titleEn}
-            </h3>
-            <p className="text-sm leading-relaxed text-text-secondary">{pt ? step.descPt : step.descEn}</p>
+    <Section id="aprender" title={pt ? 'Para onde vou' : 'Where I am heading'}>
+      <ol className="space-y-8">
+        {STEPS.map((step) => (
+          <li key={step.titleEn} className="grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] gap-1 sm:gap-4">
+            <p className="text-sm text-text-tertiary sm:pt-0.5">{pt ? step.whenPt : step.whenEn}</p>
+            <div>
+              <h3 className="font-medium text-text-primary mb-1">{pt ? step.titlePt : step.titleEn}</h3>
+              <p className="leading-relaxed text-text-secondary">{pt ? step.descPt : step.descEn}</p>
+            </div>
           </li>
         ))}
       </ol>
-      </InView>
     </Section>
   )
 }

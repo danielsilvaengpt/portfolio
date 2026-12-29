@@ -15,34 +15,33 @@ export const Navbar: React.FC = () => {
     { href: '#contacto', labelPt: 'Contacto', labelEn: 'Contact' },
   ]
 
-  const { active, barRef } = useScrollSpy(navLinks.map((link) => link.href.slice(1)))
+  const { active } = useScrollSpy(navLinks.map((link) => link.href.slice(1)))
 
   return (
     <header className="sticky top-0 z-50 bg-dark-base/75 backdrop-blur-xl border-b border-border-subtle">
-      <div className="max-w-content mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+      <div className="max-w-2xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Brand / Logo */}
-        <a href="#" className="flex items-center gap-2.5 group">
-          <span className="w-2 h-2 rounded-full bg-brand-primary group-hover:scale-125 transition-transform duration-200" />
-          <span className="font-semibold text-base tracking-tight text-text-primary group-hover:text-brand-accent transition-colors">
-            Daniel Silva
+        <a href="#" aria-label="Daniel Silva" className="flex items-center gap-2.5 group">
+                    <span className="font-semibold text-base tracking-tight text-text-primary group-hover:text-brand-accent transition-colors">
+            DS
           </span>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-7 text-sm" aria-label="Navegação principal">
+        <nav className="hidden md:flex items-center gap-5 text-sm" aria-label="Navegação principal">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               aria-current={active === link.href.slice(1) ? 'true' : undefined}
-              className="nav-link text-text-secondary hover:text-text-primary transition-colors font-medium text-[13px]"
+              className="text-text-tertiary hover:text-text-primary aria-[current=true]:text-text-primary transition-colors text-[13px]"
             >
               {lang === 'pt' ? link.labelPt : link.labelEn}
             </a>
           ))}
 
           {/* Language Toggle */}
-          <div className="flex items-center border-l border-border-subtle pl-6 text-xs font-mono">
+          <div className="flex items-center border-l border-border-subtle pl-4 text-xs font-mono">
             <button
               onClick={() => setLang('pt')}
               className={`px-1.5 py-0.5 rounded ${lang === 'pt' ? 'font-bold text-white bg-dark-elevated' : 'text-text-tertiary hover:text-text-secondary'}`}
@@ -88,8 +87,6 @@ export const Navbar: React.FC = () => {
           </button>
         </div>
       </div>
-
-      <div ref={barRef} className="absolute left-0 bottom-[-1px] h-px w-full origin-left bg-gradient-to-r from-brand-primary to-brand-accent" aria-hidden="true" />
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
