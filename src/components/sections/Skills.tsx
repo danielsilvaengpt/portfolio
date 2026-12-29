@@ -8,11 +8,17 @@ export const Skills: React.FC = () => {
 
   const skillCategories = [
     {
+      id: 'languages',
+      titlePt: 'Linguagens',
+      titleEn: 'Languages',
+      skills: ['Python', 'SQL', 'PL/SQL', 'Java', 'C++', 'C', 'PHP', 'TypeScript'],
+    },
+    {
       id: 'data-ai',
       titlePt: 'IA & Engenharia de Dados',
       titleEn: 'AI & Data Engineering',
-      skillsPt: ['Python', 'SQL', 'PostgreSQL', 'pgvector', 'Arquiteturas RAG', 'Embeddings', 'Pipelines ETL', 'Power BI'],
-      skills: ['Python', 'SQL', 'PostgreSQL', 'pgvector', 'RAG Architectures', 'Embeddings', 'ETL Pipelines', 'Power BI'],
+      skillsPt: ['Machine Learning', 'Deep Learning (Transfer Learning)', 'Arquiteturas RAG', 'Embeddings', 'PostgreSQL', 'pgvector', 'Pipelines ETL', 'Power BI'],
+      skills: ['Machine Learning', 'Deep Learning (Transfer Learning)', 'RAG Architectures', 'Embeddings', 'PostgreSQL', 'pgvector', 'ETL Pipelines', 'Power BI'],
     },
     {
       id: 'erp-is',
@@ -25,7 +31,7 @@ export const Skills: React.FC = () => {
       id: 'backend',
       titlePt: 'Backend & Desenvolvimento Web',
       titleEn: 'Backend & Web Systems',
-      skills: ['FastAPI', 'React 19', 'TypeScript', 'REST APIs', 'PHP', 'MySQL', 'Streamlit'],
+      skills: ['FastAPI', 'React 19', 'REST APIs', 'MySQL', 'Streamlit'],
     },
     {
       id: 'tools',

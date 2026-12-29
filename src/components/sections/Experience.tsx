@@ -2,6 +2,7 @@ import React from 'react'
 import { ScrollLine } from '../ui/ScrollLine'
 import { Section } from '../ui/Section'
 import { useI18n } from '../../hooks/useI18n'
+import { EXPERIENCES } from '../../data/experience'
 
 export const Experience: React.FC = () => {
   const { lang } = useI18n()
@@ -10,14 +11,13 @@ export const Experience: React.FC = () => {
     {
       period: '2026',
       titlePt: 'Estágio Curricular — Meight',
-      titleEn: 'Engineering Internship — Meight',
-      descPt: 'Integração na equipa de dados no projeto de Pesquisa Híbrida com pgvector e conceção de uma ferramenta interna para a integração de novos clientes.',
-      descEn: 'Collaborated on hybrid search architecture (sparse + dense retrieval on pgvector) and developed internal customer onboarding workflow tooling.',
+      titleEn: 'Curricular Internship — Meight',
+      ids: ['meight'],
     },
     {
       period: '2023–2026',
       titlePt: 'Licenciatura em Engenharia Informática — ISEC',
-      titleEn: 'BSc in Computer Science & Engineering — ISEC',
+      titleEn: 'BSc in Computer Engineering — ISEC',
       descPt: 'Ramo de Sistemas de Informação. Formação em arquitetura de bases de dados, modelação analítica, inteligência artificial e engenharia de software.',
       descEn: 'Information Systems branch. Focus on relational and vector database architectures, analytics pipelines, artificial intelligence, and software engineering.',
     },
@@ -32,15 +32,20 @@ export const Experience: React.FC = () => {
       period: '2023',
       titlePt: 'Estágio Internacional Erasmus+ — IWS (Málaga, Espanha)',
       titleEn: 'Erasmus+ International Internship — IWS (Málaga, Spain)',
-      descPt: 'Desenvolvimento individual da aplicação web WaterWise Calculator com arquitetura assíncrona PHP e base de dados MySQL.',
-      descEn: 'Solo engineering of WaterWise web calculator application using asynchronous PHP and MySQL.',
+      ids: ['iws'],
     },
     {
       period: '2021–2022',
       titlePt: 'Estágios Profissionais — OPTIMA',
       titleEn: 'Professional Internships — OPTIMA',
-      descPt: 'Desenvolvimento do software Python CNC Modelling Controller e suporte à infraestrutura de controlo industrial.',
-      descEn: 'Development of Python CNC Modelling Controller software and industrial infrastructure support.',
+      ids: ['optima-sw', 'optima-hw'],
+    },
+    {
+      period: '2020–2023',
+      titlePt: 'Técnico de Gestão e Programação de Sistemas Informáticos',
+      titleEn: 'Technical Diploma in IT Systems Management and Programming',
+      descPt: 'Escola Secundária Dr. Serafim Leite, São João da Madeira.',
+      descEn: 'Dr. Serafim Leite Secondary School, São João da Madeira.',
     },
   ]
 
@@ -48,7 +53,7 @@ export const Experience: React.FC = () => {
     <Section
       id="experiencia"
       title={lang === 'pt' ? 'Experiência & Formação' : 'Experience & Education'}
-      intro={lang === 'pt' ? 'Quatro estágios, a licenciatura em Engenharia Informática e uma Medalha de Excelência no WorldSkills Portugal.' : 'Four internships, a Computer Engineering degree and a Medal of Excellence at WorldSkills Portugal.'}
+      intro={lang === 'pt' ? 'Quatro estágios, a formação em informática e uma Medalha de Excelência no WorldSkills Portugal.' : 'Four internships, my studies in computing and a Medal of Excellence at WorldSkills Portugal.'}
     >
       <ol className="relative before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-border-hover">
         <ScrollLine />
@@ -59,9 +64,20 @@ export const Experience: React.FC = () => {
             <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-text-primary mb-2">
               {lang === 'pt' ? item.titlePt : item.titleEn}
             </h3>
-            <p className="text-base leading-relaxed text-text-secondary max-w-[62ch]">
-              {lang === 'pt' ? item.descPt : item.descEn}
-            </p>
+            {item.descPt && (
+              <p className="text-base leading-relaxed text-text-secondary max-w-[62ch]">
+                {lang === 'pt' ? item.descPt : item.descEn}
+              </p>
+            )}
+            {item.ids && (
+              <ul className="mt-3 list-disc pl-5 space-y-2 text-sm leading-relaxed text-text-secondary marker:text-text-tertiary max-w-[62ch]">
+                {EXPERIENCES.filter((e) => item.ids.includes(e.id))
+                  .flatMap((e) => (lang === 'pt' ? e.tasksPt : e.tasksEn))
+                  .map((task) => (
+                    <li key={task}>{task}</li>
+                  ))}
+              </ul>
+            )}
           </li>
         ))}
       </ol>

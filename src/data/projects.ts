@@ -57,8 +57,8 @@ export const PROJECTS: ProjectItem[] = [
     id: 'bi-porto',
     titlePt: 'Data Mart Snowflake & BI Portuário',
     titleEn: 'Snowflake Data Mart & Port BI',
-    descriptionPt: 'Conceção de Data Mart em esquema Snowflake alimentado por pipeline ETL em Python, consolidando dados transacionais de MySQL e ficheiros em SQL Server com 5 dashboards Power BI.',
-    descriptionEn: 'Snowflake schema Data Mart powered by an automated Python ETL pipeline, consolidating operational MySQL and flat files into SQL Server with 5 analytical reports.',
+    descriptionPt: 'Conceção de Data Mart em esquema Snowflake alimentado por pipeline ETL em Python, consolidando dados transacionais de MySQL e ficheiros em SQL Server com 5 dashboards Power BI. Trabalho de grupo da faculdade.',
+    descriptionEn: 'Snowflake schema Data Mart powered by an automated Python ETL pipeline, consolidating operational MySQL and flat files into SQL Server with 5 Power BI dashboards. University group project.',
     tech: 'Python, SQL Server, Power BI, ETL',
     period: '2024',
     links: [
@@ -69,8 +69,8 @@ export const PROJECTS: ProjectItem[] = [
     id: 'dermoscan',
     titlePt: 'DermoScan AI — Classificador de patologias cutâneas',
     titleEn: 'DermoScan AI — Skin lesion classifier',
-    descriptionPt: 'Classificador de lesões dermatológicas com Transfer Learning sobre MobileNetV2 e otimização por Random Search, atingindo 72% de precisão com interface Streamlit.',
-    descriptionEn: 'Skin lesion classifier using MobileNetV2 Transfer Learning and Random Search optimization, achieving 72% accuracy on a dermatology dataset.',
+    descriptionPt: 'Classificador de lesões dermatológicas com Transfer Learning sobre MobileNetV2 e otimização por Random Search, atingindo 72% de precisão, com interface Streamlit. Trabalho de grupo da faculdade.',
+    descriptionEn: 'Skin lesion classifier using MobileNetV2 Transfer Learning and Random Search optimization, achieving 72% accuracy on a Kaggle dataset, with a Streamlit interface. University group project.',
     tech: 'Python, MobileNetV2, Streamlit',
     period: '2024',
     links: [
