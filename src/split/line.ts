@@ -1,12 +1,14 @@
 // One vertical line for the whole site: what is seen on its left, how it was made on its right.
 // It follows the scroll, so every picture is swept once, until somebody takes hold of it.
 
+import { isStill, line } from './motion'
+
 type Stop = { y: number; x: number }
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 const REST = 0.6
 
 export function startLine(root: HTMLElement, handle: HTMLElement, pill: HTMLElement) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const still = isStill()
   const behinds = [...document.querySelectorAll<HTMLElement>('[data-behind]')]
   const figures = [...root.querySelectorAll<HTMLElement>('[data-figure]')]
   const boards = [...document.querySelectorAll<HTMLElement>('[data-board]')]
@@ -104,6 +106,9 @@ export function startLine(root: HTMLElement, handle: HTMLElement, pill: HTMLElem
     const pace = Math.min(1, Math.abs(x - before) / dt / 1.2)
     glow += (Math.max(pace, dragging ? 0.45 : 0) - glow) * Math.min(1, dt * 7)
     if (glow < 0.004) glow = 0
+    line.pace = pace
+    line.x = x * width
+    line.moved()
     beam.style.transform = `scaleX(${(1 + glow * 1.5).toFixed(3)})`
     beam.style.opacity = (0.5 + glow * 0.5).toFixed(3)
     draw()

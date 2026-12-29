@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useI18n } from '../hooks/useI18n'
 import { A, Btn, Split } from '../split/side'
+import { asksForLess } from '../split/motion'
 
 const LINKS = [
   { id: 'projetos', pt: 'Projetos', en: 'Projects' },
@@ -9,7 +10,7 @@ const LINKS = [
   { id: 'contacto', pt: 'Contacto', en: 'Contact' },
 ]
 
-export function Nav() {
+export function Nav({ moving, onMoving }: { moving: boolean; onMoving: (on: boolean) => void }) {
   const { lang, setLang } = useI18n()
   const menu = useRef<HTMLDialogElement>(null)
   const close = () => menu.current?.close()
@@ -25,10 +26,15 @@ export function Nav() {
       <Split>
         <div className="wrap h-16 lg:h-20 flex items-center justify-between">
           <A href="#inicio" className="py-3 font-semibold">Daniel Silva</A>
-          <div className="flex items-center gap-7 lg:gap-9">
+          <div className="flex items-center gap-5 sm:gap-7 lg:gap-9">
             <nav className="hidden md:flex gap-7 lg:gap-9" aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
               {LINKS.map((l) => <A key={l.id} href={`#${l.id}`} className="py-3 quiet">{l[lang]}</A>)}
             </nav>
+            {asksForLess && (
+              <Btn onClick={() => onMoving(!moving)} className="py-3 now">
+                {lang === 'pt' ? (moving ? 'Parar' : 'Animar') : moving ? 'Stop' : 'Animate'}
+              </Btn>
+            )}
             <Btn lang={lang === 'pt' ? 'en' : 'pt'} onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')} className="py-3 quiet">
               {lang === 'pt' ? 'English' : 'Português'}
             </Btn>

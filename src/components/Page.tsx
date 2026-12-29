@@ -6,6 +6,7 @@ import { SKILL_GROUPS } from '../data/skills'
 import { DIRECTION } from '../data/direction'
 import { EMAIL, GITHUB, LINKEDIN, SOURCE, cv } from '../data/contact'
 import { A, Btn, useBehind } from '../split/side'
+import { Title } from './Title'
 import { Name } from '../figures/Name'
 import { Shot } from '../figures/parts'
 import { MiseBehind } from '../figures/Mise'
@@ -58,7 +59,7 @@ function Project({ p }: { p: ProjectItem }) {
   return (
     <article id={id(p.id)} className="project wrap">
       <div className="flex flex-wrap min-[360px]:flex-nowrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 className="big text-[2.6rem] lg:text-7xl">{pt ? p.namePt : p.nameEn}</h2>
+        <Title className="big text-[2.6rem] lg:text-7xl">{pt ? p.namePt : p.nameEn}</Title>
         <p className="quiet whitespace-nowrap">{p.period}</p>
       </div>
       <dl className="mt-6 lg:mt-9 grid md:grid-cols-2 gap-x-12 gap-y-6">
@@ -72,7 +73,7 @@ function Project({ p }: { p: ProjectItem }) {
         </div>
       </dl>
       <figure className="mt-9 lg:mt-14">
-        <div data-figure className="frame">
+        <div data-figure data-arrive className="frame">
           <div data-board className="board">
             {behind ? figure.behind(pt) : figure.front(pt ? p.notePt : p.noteEn)}
           </div>
@@ -100,7 +101,7 @@ function Path({ open, onToggle }: { open: string | null; onToggle: (id: string) 
   const id = useId()
   return (
     <section id={id('percurso')} className="block-y wrap">
-      <h2 className="big text-[2.6rem] lg:text-7xl mb-10 lg:mb-16">{lang === 'pt' ? 'Percurso' : 'Background'}</h2>
+      <Title className="big text-[2.6rem] lg:text-7xl mb-10 lg:mb-16">{lang === 'pt' ? 'Percurso' : 'Background'}</Title>
       {PATH.map((s) => (
         <div key={s.id} className="step">
           <h3>
@@ -126,7 +127,7 @@ function About() {
   const id = useId()
   return (
     <section id={id('sobre')} className="block-y wrap">
-      <h2 className="big text-[2.3rem] lg:text-[4rem] leading-[1.06] max-w-[17em] text-balance">{t('about.pullQuote')}</h2>
+      <Title className="big text-[2.3rem] lg:text-[4rem] leading-[1.06] max-w-[17em] text-balance">{t('about.pullQuote')}</Title>
       <div className="mt-9 lg:mt-14 grid md:grid-cols-2 gap-x-12 gap-y-5 text">
         <p className="max-w-[34em]">{t('about.p1')}</p>
         <p className="max-w-[34em]">{t('about.p2')}</p>
@@ -163,7 +164,7 @@ function Contact() {
   const id = useId()
   return (
     <section id={id('contacto')} className="contact wrap">
-      <h2 className="big text-[min(3.75rem,15.4vw)] md:text-8xl lg:text-[9rem]">{pt ? 'Vamos falar.' : 'Let’s talk.'}</h2>
+      <Title className="big text-[min(3.75rem,15.4vw)] md:text-8xl lg:text-[9rem]">{pt ? 'Vamos falar.' : 'Let’s talk.'}</Title>
       <div className="grid gap-y-12">
         <p><A href={`mailto:${EMAIL}`} className="link text-[1.25rem] sm:text-3xl lg:text-4xl font-semibold tracking-tight">{EMAIL}</A></p>
         <p className="flex flex-wrap gap-x-9 gap-y-3">

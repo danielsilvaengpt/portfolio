@@ -1,5 +1,6 @@
-// The name gives way under the pointer, on both sides at once: its points really move.
+// The name gives way under the pointer, and when the line goes through it. Its points really move, on both sides.
 import data from './name.json'
+import { isStill, line } from '../split/motion'
 
 type Pt = number[]
 export interface Pull { x: number; y: number; force: number }
@@ -28,7 +29,7 @@ export function drawWord(word: number, pull = REST) {
 }
 
 export function startBend() {
-  if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return () => {}
+  if (isStill()) return () => {}
   const off = new AbortController()
   const hero = document.querySelector<HTMLElement>('.front .hero')!
   const words = [0, 1].map((i) => ({
@@ -37,25 +38,31 @@ export function startBend() {
     pull: { ...REST },
   }))
   let mouse: { x: number; y: number } | null = null
+  let push: { x: number; y: number } | null = null
   let speed = 0
   let force = 0
   let frame = 0
 
   function tick() {
+    const passing = !mouse && line.pace > 0.06
+    const from = mouse ?? (passing ? { x: line.x, y: NaN } : null)
+    if (from) push = from
+    const goal = mouse ? 175 : passing ? Math.min(230, line.pace * 420) : 0
     // A loose spring: it overshoots a little when the pointer leaves
-    speed = (speed + ((mouse ? 175 : 0) - force) * 0.05) * 0.84
+    speed = (speed + (goal - force) * 0.05) * 0.84
     force += speed
-    const settled = !mouse && Math.abs(force) < 0.3 && Math.abs(speed) < 0.3
+    const settled = !from && Math.abs(force) < 0.3 && Math.abs(speed) < 0.3
     if (settled) force = speed = 0
     words.forEach(({ svg, parts, pull }, i) => {
       const box = svg.getBoundingClientRect()
       const view = svg.viewBox.baseVal
       const k = view.width / box.width
-      if (mouse) {
-        const x = (mouse.x - box.left) * k + view.x
-        const y = (mouse.y - box.top) * k + view.y
-        pull.x += (x - pull.x) * (pull.force ? 0.16 : 1)
-        pull.y += (y - pull.y) * (pull.force ? 0.16 : 1)
+      if (from && push) {
+        const x = (push.x - box.left) * k + view.x
+        const y = Number.isNaN(push.y) ? -data.x / 2 : (push.y - box.top) * k + view.y
+        const ease = !pull.force || passing ? 1 : 0.16
+        pull.x += (x - pull.x) * ease
+        pull.y += (y - pull.y) * ease
       }
       pull.force = force
       const d = drawWord(i, pull)
@@ -69,6 +76,7 @@ export function startBend() {
     frame = settled || quiet ? 0 : requestAnimationFrame(tick)
   }
   const wake = () => { if (!frame) frame = requestAnimationFrame(tick) }
+  line.moved = () => { if (line.pace > 0.06 && scrollY < innerHeight) wake() }
   addEventListener('pointermove', (e) => {
     const box = hero.getBoundingClientRect()
     const inside = e.pointerType === 'mouse' && box.bottom > 0 && e.clientY < box.bottom && !('drag' in document.documentElement.dataset)
@@ -77,5 +85,5 @@ export function startBend() {
     wake()
   }, { signal: off.signal, passive: true })
   document.documentElement.addEventListener('pointerleave', () => { mouse = null; wake() }, { signal: off.signal })
-  return () => { off.abort(); cancelAnimationFrame(frame) }
+  return () => { line.moved = () => {}; off.abort(); cancelAnimationFrame(frame) }
 }

@@ -1,6 +1,8 @@
 // The same calculation as the program: staggered rows of pins, and each takes the height
 // of the closest point of the surface. Here the surface moves, and the pins follow it.
 
+import { isStill } from '../split/motion'
+
 const U = 30
 const V = 15
 const MODEL = 0.5
@@ -95,7 +97,7 @@ function behind(c: CanvasRenderingContext2D, s: State) {
 }
 
 export function startPins() {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const still = isStill()
   const [a, b] = ['.front', '.behind'].map((side) => document.querySelector<HTMLCanvasElement>(`${side} [data-pins]`)!)
   const layers = [[a, front], [b, behind]] as const
   const off = new AbortController()

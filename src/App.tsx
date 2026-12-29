@@ -7,9 +7,10 @@ import { Handle } from './split/Handle'
 import { startLine } from './split/line'
 import { startBend } from './figures/bend'
 import { startPins } from './figures/pins'
+import { isStill, setMoving as saveMoving } from './split/motion'
 import { watch } from './split/watch'
 
-function Site() {
+function Site({ moving, onMoving }: { moving: boolean; onMoving: (on: boolean) => void }) {
   const root = useRef<HTMLDivElement>(null)
   const handle = useRef<HTMLDivElement>(null)
   const pill = useRef<HTMLDivElement>(null)
@@ -29,7 +30,7 @@ function Site() {
 
   return (
     <>
-      <Nav />
+      <Nav moving={moving} onMoving={onMoving} />
       <div ref={root} className="relative overflow-clip">
         <Split><Page open={open} onToggle={toggle} /></Split>
       </div>
@@ -39,5 +40,8 @@ function Site() {
 }
 
 export default function App() {
-  return <I18nProvider><Site /></I18nProvider>
+  const [moving, setMoving] = useState(!isStill())
+  // A new Site starts again with the other choice
+  const choose = (on: boolean) => { saveMoving(on); setMoving(on) }
+  return <I18nProvider><Site key={String(moving)} moving={moving} onMoving={choose} /></I18nProvider>
 }
