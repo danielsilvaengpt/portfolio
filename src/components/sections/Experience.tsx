@@ -1,10 +1,53 @@
-import React from 'react'
+import React, { useId, useState } from 'react'
+import { useInView } from 'react-intersection-observer'
+import { Odometer } from '../ui/Odometer'
 import { Section } from '../ui/Section'
 import { useI18n } from '../../hooks/useI18n'
 import { EXPERIENCES } from '../../data/experience'
 
+const Entry: React.FC<{ active: boolean; onReach: () => void; children: React.ReactNode }> = ({ active, onReach, children }) => {
+  const { ref } = useInView({ rootMargin: '-45% 0px -54% 0px', onChange: (inView) => inView && onReach() })
+  return (
+    <li
+      ref={ref}
+      className={`py-10 sm:py-14 border-t border-border-subtle transition-opacity duration-700 ${active ? '' : 'lg:opacity-60'} hover:opacity-100 focus-within:opacity-100`}
+    >
+      {children}
+    </li>
+  )
+}
+
+const Tasks: React.FC<{ label: string; tasks: string[] }> = ({ label, tasks }) => {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+        className="mt-3 py-2 inline-flex items-center gap-3 text-text-secondary hover:text-text-primary transition-colors"
+      >
+        {label}
+        <svg viewBox="0 0 12 12" className={`w-3 h-3 transition-transform duration-500 ${open ? 'rotate-45' : ''}`} stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="M6 0v12M0 6h12" />
+        </svg>
+      </button>
+      <div id={id} className="details-body" data-open={open}>
+        <ul className="overflow-hidden min-h-0 text-base sm:text-lg leading-relaxed text-text-secondary max-w-[58ch]">
+          {tasks.map((task) => (
+            <li key={task} className="pt-4">{task}</li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+}
+
 export const Experience: React.FC = () => {
   const { lang } = useI18n()
+  const pt = lang === 'pt'
 
   const entries = [
     {
@@ -48,37 +91,35 @@ export const Experience: React.FC = () => {
     },
   ]
 
+  const [current, setCurrent] = useState(0)
+
   return (
-    <Section id="experiencia" title={lang === 'pt' ? 'Experiência e formação' : 'Experience and education'}>
-      <ol className="space-y-10">
-        {entries.map((item) => (
-          <li key={item.titleEn} className="grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] gap-1 sm:gap-4">
-            <p className="text-sm text-text-tertiary sm:pt-0.5">{item.period}</p>
-            <div>
-              <h3 className="font-medium text-text-primary">{lang === 'pt' ? item.titlePt : item.titleEn}</h3>
+    <Section id="experiencia" stage="quiet" title={pt ? 'Experiência e formação' : 'Experience and education'}>
+      <div className="lg:grid lg:grid-cols-[5fr_7fr] lg:gap-12">
+        {/* Wide screens: one large period that rolls as the entries pass */}
+        <div aria-hidden="true" className="hidden lg:block">
+          <p className="sticky top-[40vh] wide text-[clamp(3rem,5vw,4.6rem)] font-medium tracking-tight">
+            <Odometer value={entries[current].period} />
+          </p>
+        </div>
+        <ol>
+          {entries.map((item, i) => (
+            <Entry key={item.titleEn} active={i === current} onReach={() => setCurrent(i)}>
+              <p className="lg:sr-only text-text-tertiary mb-2 tabular-nums">{item.period}</p>
+              <h3 className="text-2xl sm:text-3xl font-medium tracking-tight leading-tight">{pt ? item.titlePt : item.titleEn}</h3>
               {item.descPt && (
-                <p className="mt-1 leading-relaxed text-text-secondary">
-                  {lang === 'pt' ? item.descPt : item.descEn}
-                </p>
+                <p className="mt-3 text-lg leading-relaxed text-text-secondary max-w-[56ch]">{pt ? item.descPt : item.descEn}</p>
               )}
               {item.ids && (
-                <details className="mt-2 text-sm text-text-secondary">
-                  <summary className="cursor-pointer text-text-tertiary hover:text-text-primary">
-                    {lang === 'pt' ? 'Ver o que fiz' : 'What I did'}
-                  </summary>
-                  <ul className="mt-3 list-disc pl-5 space-y-2 leading-relaxed marker:text-text-tertiary">
-                    {EXPERIENCES.filter((e) => item.ids.includes(e.id))
-                      .flatMap((e) => (lang === 'pt' ? e.tasksPt : e.tasksEn))
-                      .map((task) => (
-                        <li key={task}>{task}</li>
-                      ))}
-                  </ul>
-                </details>
+                <Tasks
+                  label={pt ? 'Ver o que fiz' : 'What I did'}
+                  tasks={EXPERIENCES.filter((e) => item.ids.includes(e.id)).flatMap((e) => (pt ? e.tasksPt : e.tasksEn))}
+                />
               )}
-            </div>
-          </li>
-        ))}
-      </ol>
+            </Entry>
+          ))}
+        </ol>
+      </div>
     </Section>
   )
 }

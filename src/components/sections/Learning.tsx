@@ -1,4 +1,5 @@
 import React from 'react'
+import { InView } from '../ui/InView'
 import { Section } from '../ui/Section'
 import { useI18n } from '../../hooks/useI18n'
 
@@ -35,17 +36,17 @@ export const Learning: React.FC = () => {
 
   return (
     <Section id="aprender" title={pt ? 'Para onde vou' : 'Where I am heading'}>
-      <ol className="space-y-8">
-        {STEPS.map((step) => (
-          <li key={step.titleEn} className="grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] gap-1 sm:gap-4">
-            <p className="text-sm text-text-tertiary sm:pt-0.5">{pt ? step.whenPt : step.whenEn}</p>
-            <div>
-              <h3 className="font-medium text-text-primary mb-1">{pt ? step.titlePt : step.titleEn}</h3>
-              <p className="leading-relaxed text-text-secondary">{pt ? step.descPt : step.descEn}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <InView>
+        <ol className="grid md:grid-cols-3 gap-12 md:gap-10">
+          {STEPS.map((step, i) => (
+            <li key={step.titleEn} className="fade" style={{ '--i': i * 2 } as React.CSSProperties}>
+              <p className="text-text-tertiary mb-4">{pt ? step.whenPt : step.whenEn}</p>
+              <h3 className="text-2xl font-medium tracking-tight leading-tight mb-4">{pt ? step.titlePt : step.titleEn}</h3>
+              <p className="text-lg leading-relaxed text-text-secondary">{pt ? step.descPt : step.descEn}</p>
+            </li>
+          ))}
+        </ol>
+      </InView>
     </Section>
   )
 }

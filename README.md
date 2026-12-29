@@ -6,7 +6,9 @@ Portfólio pessoal bilingue (PT/EN): IA, RAG e agentes, projetos, percurso e con
 
 ## Tecnologias
 
-React, TypeScript, Vite, Tailwind CSS.
+React, TypeScript, Vite, Tailwind CSS, Framer Motion e Three.js, com shaders próprios.
+
+O metal animado vive em `src/filings/`: `shapes.ts` define a forma de cada secção, `shaders.ts` o movimento e a luz, `engine.ts` liga tudo ao scroll.
 
 ## Correr localmente
 

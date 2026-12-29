@@ -32,11 +32,11 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'monospace'],
       },
       maxWidth: {
-        content: '1160px',
+        content: '1320px',
         prose: '68ch',
       },
       boxShadow: {
