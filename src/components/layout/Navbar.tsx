@@ -3,10 +3,8 @@ import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useI18n } from '../../hooks/useI18n'
 
 const LINKS = [
+  { href: '#percurso', pt: 'Percurso', en: 'Work' },
   { href: '#sobre', pt: 'Sobre', en: 'About' },
-  { href: '#projetos', pt: 'Projetos', en: 'Projects' },
-  { href: '#experiencia', pt: 'Experiência', en: 'Experience' },
-  { href: '#competencias', pt: 'Competências', en: 'Skills' },
   { href: '#aprender', pt: 'Rumo', en: 'Direction' },
   { href: '#contacto', pt: 'Contacto', en: 'Contact' },
 ]
@@ -80,9 +78,9 @@ export const Navbar: React.FC<{ paused: boolean; onPause: () => void }> = ({ pau
         </div>
       </div>
 
-      {/* Reading progress, in the colours of heated steel */}
+      {/* Reading progress */}
       <div className="absolute inset-x-0 bottom-0 h-px bg-border-subtle" aria-hidden="true">
-        <div ref={barRef} className="h-full origin-left" style={{ background: 'var(--temper)', transform: 'scaleX(0)' }} />
+        <div ref={barRef} className="h-full origin-left" style={{ background: 'var(--text-primary)', transform: 'scaleX(0)' }} />
       </div>
 
       {open && (

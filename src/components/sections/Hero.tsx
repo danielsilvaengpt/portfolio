@@ -8,13 +8,12 @@ export const Hero: React.FC = () => {
 
   return (
     <section
-      data-stage="hero"
       className="relative max-w-content mx-auto px-6 lg:px-12 min-h-[calc(100svh-4rem)] flex flex-col justify-end pb-10 sm:pb-14"
     >
-      <h1 aria-label="Daniel Silva" className="text-[22vw] sm:text-[min(12vw,10.4rem)] font-semibold tracking-[-0.045em] leading-[0.86] -ml-[0.05em]">
+      <h1 data-hero="name" aria-label="Daniel Silva" className="text-[19vw] sm:text-[min(10.5vw,9rem)] font-semibold tracking-[-0.045em] leading-[0.86] -ml-[0.05em]">
         <MagnetName />
       </h1>
-      <div className="mt-8 sm:mt-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div data-hero="foot" className="mt-8 sm:mt-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
           <p className="text-xl sm:text-2xl text-text-primary">
             {pt ? 'Da programação aos agentes.' : 'From programming to agents.'}
@@ -34,7 +33,7 @@ export const Hero: React.FC = () => {
           >
             {pt ? 'Descarregar CV' : 'Download CV'}
           </a>
-          <a href="#projetos" className="link">{pt ? 'Ver projetos' : 'View projects'}</a>
+          <a href="#percurso" className="link">{pt ? 'Ver percurso' : 'View my work'}</a>
         </div>
       </div>
     </section>

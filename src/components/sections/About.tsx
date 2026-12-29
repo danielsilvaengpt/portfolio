@@ -33,7 +33,7 @@ export const About: React.FC = () => {
   const { t } = useI18n()
 
   return (
-    <section id="sobre" data-stage="quiet" className="max-w-content mx-auto px-6 lg:px-12 py-32 sm:py-52">
+    <section id="sobre" className="max-w-content mx-auto px-6 lg:px-12 py-32 sm:py-52">
       <h2 className="sr-only">{t('about.title')}</h2>
       <Statement text={t('about.pullQuote')} />
       <InView className="mt-16 sm:mt-24 grid md:grid-cols-2 gap-8 md:gap-16 text-lg leading-relaxed text-text-secondary lg:ml-[25%]">

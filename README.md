@@ -6,9 +6,13 @@ Portfólio pessoal bilingue (PT/EN): IA, RAG e agentes, projetos, percurso e con
 
 ## Tecnologias
 
-React, TypeScript, Vite, Tailwind CSS, Framer Motion e Three.js, com shaders próprios.
+React, TypeScript, Vite, Tailwind CSS e Framer Motion.
 
-O metal animado vive em `src/filings/`: `shapes.ts` define a forma de cada secção, `shaders.ts` o movimento e a luz, `engine.ts` liga tudo ao scroll.
+## Como funciona
+
+A página organiza-se por significado. As palavras da abertura estão dispostas por proximidade semântica, e escolher uma competência reordena o percurso.
+
+As distâncias são calculadas antes, com o `all-MiniLM-L6-v2`, e guardadas em `src/meaning/meaning.json`. Depois de mudar textos, competências ou o vocabulário, é preciso correr `scripts/embed.py` de novo (as instruções estão no ficheiro).
 
 ## Correr localmente
 
@@ -27,6 +31,7 @@ Cada push para `main` publica o site no GitHub Pages (`.github/workflows/deploy.
 
 - Projetos: `src/data/projects.ts`
 - Tarefas dos estágios: `src/data/experience.ts`
-- Cronologia: `src/components/sections/Experience.tsx`
-- Competências: `src/components/sections/Skills.tsx`
+- Percurso completo: `src/data/works.ts`
+- Competências, e onde foram usadas: `src/data/skills.ts`
+- Palavras da abertura: `scripts/vocabulary.txt`
 - CVs: `public/assets/cv/`

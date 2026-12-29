@@ -46,7 +46,7 @@ export const MagnetName: React.FC = () => {
 
   let i = 0
   return (
-    <span ref={root} aria-hidden="true" className="block">
+    <span ref={root} data-letters aria-hidden="true" className="block w-fit">
       {WORDS.map((word) => (
         <span key={word} className="block sm:inline-block sm:mr-[0.22em] last:mr-0 whitespace-nowrap">
           {[...word].map((char) => (

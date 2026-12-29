@@ -11,7 +11,6 @@ export const Contact: React.FC = () => {
   return (
     <section
       id="contacto"
-      data-stage="contact"
       className="max-w-content mx-auto px-6 lg:px-12 min-h-[110svh] flex items-end lg:items-center pb-16 lg:pb-0"
     >
       <InView className="w-full lg:max-w-[38rem]">
